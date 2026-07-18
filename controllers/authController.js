@@ -96,7 +96,12 @@ function postLogIn(req, res, next) {
     }
     req.logIn(user, (err) => {
       if (err) return next(err);
-      return res.redirect("/");
+      
+      // Force Express to wait until Neon confirms the session is saved
+      req.session.save((err) => {
+        if (err) return next(err);
+        return res.redirect("/");
+      });
     });
   })(req, res, next);
 }
