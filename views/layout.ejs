@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> · Members Only</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-100 min-h-screen flex flex-col">
+
+  <nav class="bg-stone-900 text-stone-100 shadow-md">
+    <div class="max-w-6xl mx-auto px-[100px] py-4 flex items-center justify-between">
+      <a href="/" class="text-xl font-serif tracking-wide">🔒 Members Only</a>
+
+      <div class="flex items-center gap-4 text-sm">
+        <% if (currentUser) { %>
+          <a href="/new-message" class="hover:text-amber-400 transition">New Message</a>
+
+          <% if (!currentUser.is_member && !currentUser.is_admin) { %>
+            <a href="/join-club" class="hover:text-amber-400 transition">Join the Club</a>
+          <% } %>
+
+          <span class="text-stone-400">
+            Hi, <%= currentUser.first_name %>
+            <% if (currentUser.is_admin) { %>
+              <span class="ml-1 text-xs bg-amber-500 text-stone-900 px-1.5 py-0.5 rounded font-semibold">ADMIN</span>
+            <% } else if (currentUser.is_member) { %>
+              <span class="ml-1 text-xs bg-emerald-600 px-1.5 py-0.5 rounded font-semibold">MEMBER</span>
+            <% } %>
+          </span>
+
+          <a href="/log-out" class="hover:text-amber-400 transition">Log Out</a>
+        <% } else { %>
+          <a href="/log-in" class="hover:text-amber-400 transition">Log In</a>
+          <a href="/sign-up" class="hover:text-amber-400 transition">Sign Up</a>
+        <% } %>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-8 py-10">
+    <%- body %>
+  </main>
+
+  <footer class="text-center text-xs text-stone-400 py-6">
+    Members Only &mdash; a clubhouse for those who know the words.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<div class="max-w-md mx-auto bg-white rounded-lg shadow-sm border border-stone-200 p-6">
+  <h1 class="text-2xl font-serif text-stone-800 mb-2">Join the Club</h1>
+  <p class="text-stone-500 text-sm mb-6">
+    Enter the secret passcode to become a Member and unlock authorship of every message.
+  </p>
+
+  <% if (error) { %>
+    <div class="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3 mb-4">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <form action="/join-club" method="POST" class="space-y-4">
+    <div>
+      <label class="block text-sm text-stone-600 mb-1" for="passcode">Secret Passcode</label>
+      <input
+        type="text" id="passcode" name="passcode"
+        class="w-full border border-stone-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
+        required
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="w-full bg-amber-500 text-stone-900 rounded py-2 font-medium hover:bg-amber-400 transition"
+    >
+      Unlock Membership
+    </button>
+  </form>
+</div>

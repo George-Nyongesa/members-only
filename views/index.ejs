@@ -1,0 +1,47 @@
+<div class="mb-8">
+  <h1 class="text-3xl font-serif text-stone-800">The Clubhouse Board</h1>
+  <p class="text-stone-500 mt-1">
+    <% if (!currentUser) { %>
+      Anyone can read the messages below. <a href="/log-in" class="text-amber-600 underline">Log in</a>
+      and <a href="/join-club" class="text-amber-600 underline">join the club</a> to see who wrote them.
+    <% } else if (!currentUser.is_member && !currentUser.is_admin) { %>
+      You're logged in, but authors stay anonymous until you
+      <a href="/join-club" class="text-amber-600 underline">join the club</a>.
+    <% } else { %>
+      Welcome, member. You can see who wrote what, and when.
+    <% } %>
+  </p>
+</div>
+
+<% if (messages.length === 0) { %>
+  <p class="text-stone-400 italic">No messages yet. Be the first to post one.</p>
+<% } %>
+
+<div class="space-y-4">
+  <% messages.forEach(function(msg) { %>
+    <article class="bg-white rounded-lg shadow-sm border border-stone-200 p-5">
+      <div class="flex items-start justify-between gap-4">
+        <h2 class="text-lg font-semibold text-stone-800"><%= msg.title %></h2>
+
+        <% if (currentUser && currentUser.is_admin) { %>
+          <form action="/message/<%= msg.id %>/delete" method="POST" onsubmit="return confirm('Delete this message?');">
+            <button type="submit" class="text-xs text-red-600 hover:text-red-800 border border-red-200 hover:border-red-400 rounded px-2 py-1 transition">
+              Delete
+            </button>
+          </form>
+        <% } %>
+      </div>
+
+      <p class="text-stone-600 mt-2 whitespace-pre-wrap"><%= msg.text %></p>
+
+      <p class="text-xs text-stone-400 mt-4">
+        <% if (currentUser && (currentUser.is_member || currentUser.is_admin)) { %>
+          Posted by <span class="font-medium text-stone-500"><%= msg.author_first_name %> <%= msg.author_last_name %></span>
+          on <%= new Date(msg.timestamp).toLocaleString() %>
+        <% } else { %>
+          Posted by <span class="italic">Anonymous</span> on <span class="italic">Hidden</span>
+        <% } %>
+      </p>
+    </article>
+  <% }); %>
+</div>
